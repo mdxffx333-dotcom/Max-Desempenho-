@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARECHAL BOOSTER - PERFORMANCE MAX</title>
+    <style>
+        :root {
+            --booster-green: #00ff66;
+            --electric-blue: #00ffff;
+            --dark-void: #05050a;
+            --panel-bg: rgba(10, 10, 20, 0.9);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Black', Gadget, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--dark-void);
+            background-image: radial-gradient(circle at center, #0a1526 0%, #05050a 100%);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 10px;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 26px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px var(--electric-blue), 2px 2px #000;
+        }
+
+        h1 span {
+            color: var(--booster-green);
+            text-shadow: 0 0 10px var(--booster-green);
+        }
+
+        /* BOTÃO PEDIDO: INJETAR E ABRIR O FF */
+        .booster-btn {
+            width: 90%;
+            max-width: 380px;
+            background: linear-gradient(135deg, #001f0d 0%, #006025 50%, #001f0d 100%);
+            border: 4px solid var(--booster-green);
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.4);
+            margin-bottom: 30px;
+            transition: all 0.2s ease;
+        }
+
+        .booster-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 50px var(--electric-blue);
+            border-color: var(--electric-blue);
+        }
+
+        .booster-btn-title {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #fff;
+            text-shadow: 0 0 10px #000;
+        }
+
+        .booster-btn-subtitle {
+            font-size: 12px;
+            color: var(--electric-blue);
+            margin-top: 5px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* CONTAINER DAS CHAVES SEPARADAS */
+        .functions-container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .function-card {
+            background: var(--panel-bg);
+            border-left: 5px solid var(--electric-blue);
+            border-right: 1px solid #101525;
+            border-top: 1px solid #101525;
+            border-bottom: 1px solid #101525;
+            border-radius: 6px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .function-name {
+            font-size: 17px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        /* BOTÃO SWITCH (BOLINHA INDO PRO LADO) */
+        .switch-container {
+            position: relative;
+            width: 75px;
+            height: 38px;
+            background-color: #020a12;
+            border: 2px solid #112235;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .switch-ball {
+            position: absolute;
+            top: 3px;
+            left: 4px;
+            width: 28px;
+            height: 28px;
+            background-color: #666;
+            border-radius: 50%;
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55), background-color 0.3s;
+        }
+
+        /* ESTADO ATIVADO (VAI PARA A DIREITA) */
+        .function-card.active-card {
+            border-left-color: var(--booster-green);
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.15);
+        }
+
+        .function-card.active-card .switch-container {
+            background-color: #002b11;
+            border-color: var(--booster-green);
+        }
+
+        .function-card.active-card .switch-ball {
+            transform: translateX(35px); /* Move para a direita */
+            background-color: var(--booster-green);
+            box-shadow: 0 0 10px var(--booster-green);
+        }
+
+        /* HUD INFERIOR */
+        .hud-panel {
+            width: 100%;
+            max-width: 400px;
+            background: #000;
+            border: 2px solid var(--electric-blue);
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .hud-line {
+            font-size: 15px;
+            font-weight: bold;
+            color: #ccc;
+        }
+
+        .mini-terminal {
+            margin-top: 10px;
+            background: #000508;
+            border: 1px solid #0c2540;
+            height: 60px;
+            overflow-y: auto;
+            padding: 6px;
+            color: var(--electric-blue);
+            font-family: monospace;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+
+        /* TELA DE ANIMAÇÃO DE IMPULSO */
+        .matrix-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { background-color: #000; }
+            50% { background-color: #002200; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>MARECHAL <span>BOOSTER</span></h1>
+
+    <!-- Botão Principal Solicitado -->
+    <div class="booster-btn" id="main-trigger" onclick="dispararOtimizacao()">
+        <div class="booster-btn-title">INJETAR E ABRIR O FF</div>
+        <div class="booster-btn-subtitle">OTIMIZAÇÃO ULTRA RESTRITA</div>
+    </div>
+
+    <!-- Lista de Otimizadores -->
+    <div class="functions-container" id="cards-list"></div>
+
+    <div class="hud-panel">
+        <div class="hud-line">ESTADO DO MOTOR: <span id="hud-count" style="color: var(--booster-green);">0 / 32 ENGINES</span></div>
+        <div class="mini-terminal" id="terminal">> Otimizador pronto para varredura...</div>
+    </div>
+
+    <!-- Tela de Carregamento da Injeção -->
+    <div class="matrix-overlay" id="overlay">
+        <h2 id="overlay-text" style="font-size: 26px; color: var(--booster-green); text-shadow: 0 0 20px #00ff00; text-align: center;">OTIMIZANDO HARDWARE...</h2>
+    </div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        const hudCount = document.getElementById('hud-count');
+        const cardsList = document.getElementById('cards-list');
+        const overlay = document.getElementById('overlay');
+        const overlayText = document.getElementById('overlay-text');
+
+        // As 32 Funções Focadas Estritamente em Tirar Lag, Aumentar FPS e Performance
+        const funcoesOtimizacao = [
+            "Limpar Memória RAM", "Apagar Cache Ocioso", "Otimizar GPU Render", "Forçar 90 FPS",
+            "Estabilizar FPS do Jogo", "Reduzir Aquecimento", "Prioridade de CPU", "Filtro Anti-Lag",
+            "Acelerar Resposta Touch", "Latência de Rede Zero", "Bloquear Apps Fundo", "Limpar Lixo Oculto",
+            "Modo Desempenho Max", "Otimizar Bateria", "Limpar Log do Sistema", "Desativar Sincronia",
+            "Resolução Dinâmica", "Ajustar Buffer Gráfico", "Impulso no Processador", "Prevenção Gargalo",
+            "Estabilidade de Ping", "Desativar Sombras FF", "Suavizar Textura FF", "Forçar Render Vulkan",
+            "Limpar Dalvik Cache", "Liberar Heap Memória", "Modo Avião Otimizado", "Melhorar Clock CPU",
+            "Garantir FPS Mínimo", "Desativar Logs FreeFire", "Alocar VRAM Virtual", "Otimizar Kernel Touch"
+        ];
+
+        function log(texto) {
+            const div = document.createElement('div');
+            div.innerText = `> ${texto}`;
+            terminal.appendChild(div);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        function renderizarLista() {
+            funcoesOtimizacao.forEach((funcao, index) => {
+                const card = document.createElement('div');
+                card.className = 'function-card';
+                card.id = `opt_card_${index}`;
+
+                card.innerHTML = `
+                    <div class="function-name">${funcao.toUpperCase()}</div>
+                    <div class="switch-container" onclick="alternarSwitch(${index})">
+                        <div class="switch-ball"></div>
+                    </div>
+                `;
+
+                cardsList.appendChild(card);
+            });
+            recuperarMemoria();
+        }
+
+        function alternarSwitch(index) {
+            const card = document.getElementById(`opt_card_${index}`);
+            card.classList.toggle('active-card');
+            
+            const estaAtivo = card.classList.contains('active-card');
+            localStorage.setItem(`booster_f_${index}`, estaAtivo ? "ligado" : "desligado");
+            
+            log(`${funcoesOtimizacao[index]} ${estaAtivo ? 'ATIVADO' : 'DESATIVADO'}`);
+            atualizarContador();
+        }
+
+        function atualizarContador() {
+            const ativos = document.querySelectorAll('.function-card.active-card').length;
+            hudCount.innerText = `${ativos} / 32 MODOS LIGADOS`;
+        }
+
+        function recuperarMemoria() {
+            let cont = 0;
+            for (let i = 0; i < 32; i++) {
+                const salvo = localStorage.getItem(`booster_f_${i}`);
+                const card = document.getElementById(`opt_card_${i}`);
+                if (salvo === "ligado" && card) {
+                    card.classList.add('active-card');
+                    cont++;
+                }
+            }
+            atualizarContador();
+            if(cont > 0) log(`${cont} otimizadores ativos restaurados.`);
+        }
+
+        // DISPARA A ANIMAÇÃO E MANDA O COMANDO PRO KODULAR ABRIR O JOGO
+        function dispararOtimizacao() {
+            const ativos = [];
+            for (let i = 0; i < 32; i++) {
+                const card = document.getElementById(`opt_card_${i}`);
+                if (card && card.classList.contains('active-card')) {
+                    ativos.push(`boost${i}`);
+                }
+            }
+
+            if (ativos.length === 0) {
+                log("AVISO: Ative as opções de otimização antes!");
+                return;
+            }
+
+            // Ativa overlay de carregamento hacker/booster
+            overlay.style.display = 'flex';
+            overlay.style.animation = 'pulse-glow 0.2s infinite';
+            
+            setTimeout(() => { overlayText.innerText = "LIMPANDO CACHE SECUNDÁRIO..."; }, 600);
+            setTimeout(() => { overlayText.innerText = "ALOCANDO CORES DE CPU... PRONTO!"; }, 1300);
+
+            // Encerra e dá o gatilho automático de abertura do Free Fire
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                log("Performance Aplicada. Iniciando Free Fire...");
+
+                let comandoFinal = "INJETAR_ABRIR:" + ativos.join(",");
+                if (window.AppInventor) {
+                    window.AppInventor.setWebViewString(comandoFinal);
+                } else {
+                    // Fallback para abrir no navegador caso teste fora do Kodular
+                    window.location.href = "intent://#Intent;scheme=android-app;package=com.dts.freefireth;end";
+                }
+            }, 2000);
+        }
+
+        window.onload = renderizarLista;
+    </script>
+</body>
+</html>
